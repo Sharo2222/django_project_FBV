@@ -80,34 +80,31 @@ WSGI_APPLICATION = 'config.wsgi.application'
 load_dotenv()
 USER=os.getenv("SQL_USER")
 PASSWORD=os.getenv("SQL_KEY")
-HOST=os.getenv("SQL_HOST")
+HOST=os.getenv("SQL_SERVER")
 PORT=os.getenv("SQL_PORT")
 DATABASE=os.getenv("SQL_DATABASE")
-PAD_DATABASE=os.getenv("PAD_DATABASE")
+PAD_DATABASE=os.getenv("SQL_PAD_DATABASE")
 DRIVER=os.getenv("SQL_DRIVER")
-
-
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.mysql',
-#         'NAME': DATABASE,
-#         'USER': USER,
-#         'PASSWORD': PASSWORD,
-#         'HOST': HOST,
-#         'PORT': PORT,
-#         'OPTIONS': {
-#             DRIVER
-#         }
-#     }
-# }
 
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': DATABASE,
+        'USER': USER,
+        'PASSWORD': PASSWORD,
+        'HOST': HOST,
+        'PORT': PORT
     }
 }
+
+
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.sqlite3',
+#         'NAME': BASE_DIR / 'db.sqlite3',
+#     }
+# }
 
 
 
