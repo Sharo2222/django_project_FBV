@@ -6,8 +6,9 @@ NULLABLE = {'blank': True, 'null': True}
 class User(AbstractUser):
     username = None
     email = models.EmailField(unique=True, verbose_name='email')
-    phone = models.CharField(max_length=12, unique=True, verbose_name='phone_number' **NULLABLE)
+    phone = models.CharField(max_length=12, unique=True, verbose_name='phone_number', **NULLABLE)
     telegram = models.CharField(max_length=150, verbose_name='telegram_username', **NULLABLE)
+    is_active = models.BooleanField(default=True, verbose_name='active')
 
     USERNAME_FIELD = 'email'
     REQUIRED_FIELDS = []
