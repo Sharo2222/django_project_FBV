@@ -40,6 +40,9 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
+    # мои приложения
+    'users',
 ]
 
 MIDDLEWARE = [
@@ -85,7 +88,7 @@ DRIVER=os.getenv("SQL_DRIVER")
 
 DATABASES = {
     'default': {
-        'ENGINE': 'mysql',
+        'ENGINE': 'django.db.backends.mysql',
         'NAME': DATABASE,
         'USER': USER,
         'PASSWORD': PASSWORD,
