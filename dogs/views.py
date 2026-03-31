@@ -9,14 +9,14 @@ def index(request):
     }
     return render(request, 'dogs/index.html', context)
 
-def breeds_list(request):
+def breeds_list_view(request):
     context = {
         'objects_list': Breed.objects.all(),
         'Title': 'Питомник - все породы'
     }
     return render(request, 'dogs/breeds.html', context)
 
-def breeds_dogs_list(request, pk: int):
+def breeds_dogs_list_view(request, pk: int):
     breed_item = Breed.objects.get(pk=pk)
     context = {
         'objects_list': Dog.objects.filter(breed_id=pk),
