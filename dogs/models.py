@@ -1,3 +1,13 @@
 from django.db import models
+from users.models import NULLABLE
 
-# Create your models here.
+class Breed(models.Model):
+    name = models.CharField(max_length=100, verbose_name="breed")
+    description = models.CharField(max_length=100, verbose_name="description", **NULLABLE)
+
+    def __str__(self):
+        return self.name
+
+    class Meta:
+        verbose_name = 'breed'
+        verbose_name_plural = 'breeds'
