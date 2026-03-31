@@ -24,3 +24,10 @@ def breeds_dogs_list_view(request, pk: int):
         'breed_pk':breed_item.pk
     }
     return render(request, 'dogs/dogs.html', context)
+
+def dogs_list_view(request):
+    context = {
+        'object': Dog.objects.all(),
+        'title': 'Питомник все наши собаки'
+    }
+    return render(request, 'dogs/dogs.html', context)
